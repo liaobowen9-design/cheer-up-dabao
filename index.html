@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大宝，要开心呀 🐶💕</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 背景粒子 -->
+  <canvas id="particlesCanvas"></canvas>
+
+  <!-- 主内容区 -->
+  <main class="main">
+    <!-- 第一屏：开场 -->
+    <section class="screen screen-hero" id="screenHero">
+      <div class="hero-content">
+        <div class="cat-wrapper" id="catWrapper">
+          <div class="cat happy" id="dog">
+            <!-- 头顶小辫子 -->
+            <div class="top-knot">
+              <div class="knot-hair"></div>
+              <div class="knot-band"></div>
+            </div>
+            <div class="cat-head">
+              <div class="cat-ear left">
+                <div class="ear-inner"></div>
+              </div>
+              <div class="cat-ear right">
+                <div class="ear-inner"></div>
+              </div>
+              <div class="head-hair"></div>
+              <div class="cat-face">
+                <div class="face-side-hair left-side"></div>
+                <div class="face-side-hair right-side"></div>
+                <div class="mustache left-mustache"></div>
+                <div class="mustache right-mustache"></div>
+                <div class="cat-eye left">
+                  <div class="cat-pupil"></div>
+                </div>
+                <div class="cat-eye right">
+                  <div class="cat-pupil"></div>
+                </div>
+                <div class="blush blush-left"></div>
+                <div class="blush blush-right"></div>
+                <div class="cat-nose"></div>
+                <div class="cat-mouth"></div>
+                <div class="dog-tongue"></div>
+              </div>
+            </div>
+            <!-- 开心星星 -->
+            <div class="happy-stars" id="happyStars"></div>
+            <!-- 点击区域 -->
+            <div class="click-zone" id="clickZone"></div>
+            <div class="cat-body">
+              <div class="chest-hair"></div>
+              <div class="belly-hair"></div>
+              <div class="harness">
+                <div class="harness-strap top-strap"></div>
+                <div class="harness-strap bottom-strap"></div>
+                <div class="harness-ring"></div>
+              </div>
+              <div class="cat-paw left-paw">
+                <div class="paw-boot left-boot"></div>
+              </div>
+              <div class="cat-paw right-paw">
+                <div class="paw-boot right-boot"></div>
+              </div>
+              <div class="hind-leg left-hind"></div>
+              <div class="hind-leg right-hind"></div>
+            </div>
+            <div class="cat-tail"></div>
+            <div class="back-hair"></div>
+          </div>
+          <div class="speech-bubble" id="speechBubble">
+            <p>大宝！今天要开心哦 🐶✨</p>
+            <p>点我一下试试~ 💚</p>
+          </div>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-word happy-word">大</span>
+          <span class="title-word happy-word">宝</span>
+          <span class="title-word happy-word">要</span>
+          <span class="title-word happy-word">开</span>
+          <span class="title-word happy-word">心</span>
+          <span class="title-word happy-word">呀</span>
+        </h1>
+
+        <div class="hero-subtitle">今天把所有不开心都赶走 ☀️</div>
+
+        <div class="scroll-hint" onclick="goToScreen('screenPlay')">
+          <span>点我或者往下滑，有好玩的~</span>
+          <div class="scroll-arrow">↓</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第二屏：互动游戏 -->
+    <section class="screen screen-play hidden" id="screenPlay">
+      <div class="play-header">
+        <h2 class="section-title">来和小狗互动吧 🎮</h2>
+        <p class="section-desc">选一个方式哄小狗开心，它会替你送好运给大宝~</p>
+      </div>
+
+      <div class="play-cards">
+        <!-- 挠痒痒 -->
+        <div class="play-card" id="cardTickle">
+          <div class="card-emoji">🖐️</div>
+          <div class="card-title">挠痒痒</div>
+          <div class="card-desc">摸摸小狗肚皮</div>
+          <div class="card-progress">
+            <div class="progress-bar" id="tickleBar"></div>
+          </div>
+          <div class="card-score" id="tickleScore">0 次</div>
+          <button class="btn btn-play" onclick="playTickle()">挠挠 🤗</button>
+        </div>
+
+        <!-- 投喂零食 -->
+        <div class="play-card" id="cardSnack">
+          <div class="card-emoji">🍖</div>
+          <div class="card-title">投喂零食</div>
+          <div class="card-desc">给小狗好吃的</div>
+          <div class="card-progress">
+            <div class="progress-bar" id="snackBar"></div>
+          </div>
+          <div class="card-score" id="snackScore">0 个</div>
+          <button class="btn btn-play" onclick="playSnack()">喂食 🍗</button>
+        </div>
+
+        <!-- 丢飞盘 -->
+        <div class="play-card" id="cardFrisbee">
+          <div class="card-emoji">🥏</div>
+          <div class="card-title">丢飞盘</div>
+          <div class="card-desc">和小狗一起玩</div>
+          <div class="card-progress">
+            <div class="progress-bar" id="frisbeeBar"></div>
+          </div>
+          <div class="card-score" id="frisbeeScore">0 次</div>
+          <button class="btn btn-play" onclick="playFrisbee()">扔出 🎯</button>
+        </div>
+      </div>
+
+      <div class="happiness-meter" id="happinessMeter">
+        <div class="meter-label">🐶 小狗开心值</div>
+        <div class="meter-track">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <div class="meter-value" id="meterValue">0%</div>
+      </div>
+
+      <button class="btn btn-next hidden" id="btnSurprise" onclick="goToScreen('screenSurprise')">
+        开心值满了！看惊喜 →
+      </button>
+    </section>
+
+    <!-- 第三屏：惊喜 -->
+    <section class="screen screen-surprise hidden" id="screenSurprise">
+      <div class="surprise-card">
+        <div class="surprise-dog">🐶💕</div>
+        <h2 class="section-title">汪汪！大宝来看！</h2>
+        <div class="surprise-messages">
+          <p class="surprise-msg delay-1">☀️ 今天天气这么好</p>
+          <p class="surprise-msg delay-2">🌈 一定会有好事发生</p>
+          <p class="surprise-msg delay-3">🍀 好运正在路上</p>
+          <p class="surprise-msg delay-4">💖 因为你值得所有美好</p>
+        </div>
+        <div class="lucky-draw hidden" id="luckyDraw">
+          <p class="lucky-title">🎁 今日好运签</p>
+          <div class="lucky-card" id="luckyCard">
+            <div class="lucky-icon" id="luckyIcon">🌟</div>
+            <p class="lucky-text" id="luckyText">点击下方按钮抽取今日好运</p>
+          </div>
+          <button class="btn btn-play" onclick="drawLucky()">抽取好运签 ✨</button>
+        </div>
+        <button class="btn btn-heart" onclick="goToScreen('screenFinal')">
+          还有最后一份礼物 →
+        </button>
+      </div>
+    </section>
+
+    <!-- 第四屏：最后 -->
+    <section class="screen screen-final hidden" id="screenFinal">
+      <div class="final-card">
+        <div class="final-big-heart">💖</div>
+        <h2 class="final-title">大宝，答应我</h2>
+        <p class="final-text">不管今天发生了什么</p>
+        <p class="final-text">记得世界上有一个人</p>
+        <p class="final-text">永远觉得你值得被好好对待</p>
+        <p class="final-text highlight-text">笑一个吧 😊</p>
+
+        <div class="final-buttons">
+          <button class="btn btn-forgive" id="btnHappy" onclick="imHappy()">
+            我很开心！😄
+          </button>
+          <button class="btn btn-think" id="btnMore" onclick="moreFun()">
+            还有好玩的吗？🎮
+          </button>
+        </div>
+
+        <div class="forgive-result hidden" id="happyResult">
+          <div class="result-fireworks">🎉🎊✨🎆💕🌟</div>
+          <p class="result-text">太好了！大宝开心了！！！</p>
+          <p class="result-sub">小狗也超级开心！汪汪！🐶💕</p>
+          <div class="result-hearts" id="resultHearts"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
